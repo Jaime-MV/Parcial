@@ -207,7 +207,9 @@
     <Compile Include="App_Start\BundleConfig.vb" />
     <Compile Include="App_Start\RouteConfig.vb" />
     <Compile Include="Models\Usuario.vb" />
+    <Compile Include="Models\Inventario.vb" />
     <Compile Include="Controllers\AuthController.vb" />
+    <Compile Include="Controllers\InventarioController.vb" />
     <Compile Include="Views\Auth\Login.aspx.vb">
       <DependentUpon>Login.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>

@@ -1,4 +1,4 @@
-﻿<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="Site.Master.vb" Inherits="Parcial.SiteMaster" %>
+<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="Site.Master.vb" Inherits="Parcial.SiteMaster" %>
 
 <!DOCTYPE html>
 <html lang="es">
@@ -7,35 +7,110 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%: Page.Title %> - Distribuidora San Martín S.A.</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="~/Styles/styles.css" rel="stylesheet" />
     <asp:ContentPlaceHolder ID="HeadContent" runat="server">
     </asp:ContentPlaceHolder>
 </head>
-<body class="bg-gray-100 font-sans">
+<body class="bg-[#f4f6f8] font-sans text-gray-800">
     <form runat="server">
         <asp:ScriptManager runat="server" />
         
-        <!-- Header Principal -->
-        <header class="bg-blue-900 text-white p-4 shadow-md flex justify-between items-center">
-            <h1 class="text-xl font-bold">Distribuidora San Martín S.A.</h1>
-            <div class="flex items-center gap-4">
-                <asp:Label ID="lblUser" runat="server" CssClass="text-sm font-semibold"></asp:Label>
-                <asp:LinkButton ID="btnLogout" runat="server" CssClass="text-sm text-red-300 hover:text-red-100 uppercase font-bold" CausesValidation="false" OnClick="btnLogout_Click">Cerrar Sesión</asp:LinkButton>
+        <!-- Top bar (Dark blue section) -->
+        <header class="bg-[#0f2c59] text-white flex justify-between items-center px-4 py-2 border-b-[5px] border-[#e65c00]">
+            <div class="flex items-center gap-3">
+                <div class="bg-[#e65c00] p-1.5 rounded-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                </div>
+                <div>
+                    <div class="text-base font-bold tracking-wide">DISTRIBUIDORA SAN MART&Iacute;N S.A.</div>
+                    <div class="text-[11px] opacity-80">Sistema de Gesti&oacute;n de Inventario v2.4.1</div>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-6 text-sm">
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <asp:Label ID="lblUser" runat="server" CssClass="font-bold block text-[13px]"></asp:Label>
+                        <asp:Label ID="lblRoleSub" runat="server" CssClass="opacity-70 text-[10px] capitalize block -mt-1"></asp:Label>
+                    </div>
+                </div>
+                <asp:LinkButton ID="btnLogout" runat="server" CausesValidation="false" CssClass="flex items-center gap-1 hover:text-[#e65c00] transition-colors font-semibold" OnClick="btnLogout_Click">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                    Salir
+                </asp:LinkButton>
             </div>
         </header>
 
-        <div class="flex min-h-[calc(100vh-68px)]">
+        <!-- Sub menu bar / Information -->
+        <div class="bg-[#1a3a6b] text-white/80 py-1.5 px-4 text-[11px] flex justify-end border-b border-gray-300">
+            <div>
+                Sesi&oacute;n iniciada: <%: DateTime.Now.ToString("dd/MM/yyyy HH:mm") %>
+            </div>
+        </div>
+
+        <div class="flex min-h-[calc(100vh-100px)]">
             <!-- Sidebar -->
-            <aside class="w-64 bg-white shadow-lg p-4 border-r border-gray-200">
-                <nav class="space-y-2">
-                    <a href="Default.aspx" class="block p-2 rounded hover:bg-gray-200 text-gray-700 font-medium">Dashboard</a>
-                    <!-- Aquí luego agregaremos Webparts de menú -->
+            <aside class="w-64 bg-transparent border-r border-gray-300 flex flex-col">
+                <div class="py-3 px-4 font-semibold text-xs tracking-wider text-gray-500 uppercase border-b border-gray-200">
+                    Men&uacute; Principal
+                </div>
+                <nav class="flex-1 py-2">
+                    <ul class="space-y-1">
+                        <li>
+                            <asp:LinkButton ID="btnMenuInicio" runat="server" CausesValidation="false" CommandArgument="Inicio" CssClass="w-full flex items-center gap-3 px-4 py-2.5 text-sm bg-blue-100/50 border-r-4 border-[#0f2c59] text-[#0f2c59] font-medium transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                                Inicio
+                            </asp:LinkButton>
+                        </li>
+                        <li>
+                            <asp:LinkButton ID="btnMenuCatalogo" runat="server" CausesValidation="false" CommandArgument="Catalogo" CssClass="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                                Cat&aacute;logo de Productos
+                            </asp:LinkButton>
+                        </li>
+                        <li>
+                            <asp:LinkButton ID="btnMenuMovimientos" runat="server" CausesValidation="false" CommandArgument="Movimientos" CssClass="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+                                Registro de Movimientos
+                            </asp:LinkButton>
+                        </li>
+                        <li runat="server" id="liAlertas">
+                            <asp:LinkButton ID="btnMenuAlertas" runat="server" CausesValidation="false" CommandArgument="Alertas" CssClass="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-400 cursor-not-allowed">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                                Alertas de Stock M&iacute;nimo
+                            </asp:LinkButton>
+                        </li>
+                        <li runat="server" id="liReportes">
+                            <asp:LinkButton ID="btnMenuReportes" runat="server" CausesValidation="false" CommandArgument="Reportes" CssClass="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-400 cursor-not-allowed">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
+                                Reporte de Inventario
+                            </asp:LinkButton>
+                        </li>
+                    </ul>
                 </nav>
+                <div class="p-3 border-t border-gray-300 text-xs text-gray-500 bg-gray-50 flex flex-col gap-1">
+                    <div class="font-bold">Estado del Sistema</div>
+                    <div class="flex items-center gap-1.5 opacity-80">
+                        <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                        Conectado al servidor local
+                    </div>
+                </div>
             </aside>
 
-            <!-- Main Content -->
-            <main class="flex-1 p-8">
-                <asp:ContentPlaceHolder ID="MainContent" runat="server">
-                </asp:ContentPlaceHolder>
+            <!-- Main Content Area -->
+            <main class="flex-1 bg-white overflow-y-auto relative h-[calc(100vh-100px)]">
+                <!-- Breadcrumbs and context -->
+                <div class="px-6 pt-4 pb-2">
+                    <div class="text-[11px] text-gray-500 uppercase tracking-widest flex items-center gap-1 font-semibold mb-1">
+                        Inicio <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg> <asp:Literal ID="litBreadcrumb" runat="server" Text="Panel de Control" />
+                    </div>
+                    <h2 class="text-2xl font-semibold text-[#0f2c59]"><asp:Literal ID="litPageTitle" runat="server" Text="Panel de Control" /></h2>
+                </div>
+                
+                <div class="px-6 pb-8">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
             </main>
         </div>
     </form>
