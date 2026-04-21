@@ -1,11 +1,13 @@
-﻿Imports System.Web.Optimization
+Imports System.Web.Optimization
 
-Public Class Global_asax
-    Inherits HttpApplication
+<Assembly: PreApplicationStartMethod(GetType(Parcial.AppStart), "AppInitialize")>
 
-    Sub Application_Start(sender As Object, e As EventArgs)
-        ' Fires when the application is started
-        RouteConfig.RegisterRoutes(RouteTable.Routes)
-        BundleConfig.RegisterBundles(BundleTable.Bundles)
-    End Sub
-End Class
+Namespace Parcial
+    Public Class AppStart
+        Public Shared Sub AppInitialize()
+            ' Fires before the application is started
+            RouteConfig.RegisterRoutes(RouteTable.Routes)
+            BundleConfig.RegisterBundles(BundleTable.Bundles)
+        End Sub
+    End Class
+End Namespace

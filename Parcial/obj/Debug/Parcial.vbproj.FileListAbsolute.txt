@@ -1,7 +1,3 @@
-C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\obj\Debug\Parcial.vbproj.AssemblyReference.cache
-C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\obj\Debug\Parcial.Resources.resources
-C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\obj\Debug\Parcial.vbproj.GenerateResource.cache
-C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\obj\Debug\Parcial.vbproj.CoreCompileInputs.cache
 C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\bin\Parcial.dll.config
 C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\bin\Parcial.dll
 C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\bin\Parcial.pdb
@@ -70,6 +66,10 @@ C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\bin\Newtonsoft.Json.xml
 C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\bin\Antlr3.Runtime.pdb
 C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\bin\Microsoft.AspNet.FriendlyUrls.xml
 C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\obj\Debug\Parcial.vbproj.AssemblyReference.cache
+C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\obj\Debug\Parcial.Resources.resources
+C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\obj\Debug\Parcial.vbproj.GenerateResource.cache
+C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\obj\Debug\Parcial.vbproj.CoreCompileInputs.cache
 C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\obj\Debug\Parcial.vbproj.Up2Date
 C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\obj\Debug\Parcial.dll
 C:\Users\aceja\OneDrive\Escritorio\Parcial\Parcial\obj\Debug\WebForms_Basic.xml
