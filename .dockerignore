@@ -1,0 +1,12 @@
+# Ignorar carpetas generadas automáticamente
+Parcial/bin/
+Parcial/obj/
+packages/
+.vs/
+.git/
+
+# Ignorar archivos locales de usuario de Visual Studio
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
